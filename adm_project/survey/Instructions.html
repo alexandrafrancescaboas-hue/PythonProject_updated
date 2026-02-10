@@ -1,0 +1,71 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+Instruktionen „Wenn Algorithmen entscheiden: Erwartungen an Erklärungen von ADM-Systemen“
+{% endblock %}
+
+{% block content %}
+
+<p>
+<strong>So funktioniert die Umfrage:</strong>
+</p>
+
+<p>
+Auf den folgenden Seiten werden Ihnen <strong>offene Fragen</strong> gestellt und <strong>verschiedene Szenarien</strong> beschrieben, in denen ein automatisches Entscheidungssystem (ADM-System) eine Entscheidung trifft.
+</p>
+
+<p>
+Zu jeder Frage und Szenario bitten wir Sie, <strong>in eigenen Worten</strong> zu antworten und zu beschreiben, welche Informationen Sie benötigen würden, um diese Entscheidung nachvollziehen, akzeptieren oder anfechten zu können.
+</p>
+
+<p>
+<strong>Wichtige Hinweise:</strong>
+</p>
+<ul>
+    <li>Es gibt <strong>keine richtigen oder falschen Antworten.</strong> </li>
+    <li>Uns interessieren Ihre <strong>persönlichen Gedanken und Einschätzungen.</strong> </li>
+    <li>Bitte antworten Sie so <strong>ehrlich und ausführlich</strong>, wie Sie möchten.</li>
+    <li>Sie dürfen <strong>jederzeit die Teilnahme an der Umfrage beenden</strong> und das Browserfenster schließen, wenn Sie sie nicht beantworten möchten.</li>
+</ul>
+
+<p>
+<strong>Ablauf:</strong>
+</p>
+
+<ul>
+    <li>Jede Frage erscheint auf einer <strong>eigenen Seite.</strong></li>
+    <li>Klicken Sie auf <strong>„Weiter“</strong>, um zur nächsten Frage zu gelangen.</li>
+    <li>Die Umfrage umfasst <strong>insgesamt drei offene Fragen</strong> und dauert <strong>etwa 10–15 Minuten.</strong></li>
+</ul>
+
+<button class="btn btn-primary">
+Umfrage starten
+</button>
+
+<style>
+/* Desktop default */
+body {
+    background-color: white;
+}
+
+/* Mobile-only test */
+@media (max-width: 768px) {
+    body {
+        font-size: 20px !important;
+    }
+
+
+    .btn-primary, .otree-btn-next {
+        width: 100% !important;
+        padding: 15px !important;
+        font-size: 22px !important;
+        border-radius: 10px;
+        margin-top: 20px;
+        background-color: #007bff;
+    }
+}
+</style>
+
+
+{% endblock %}

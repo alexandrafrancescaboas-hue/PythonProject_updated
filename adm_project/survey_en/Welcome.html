@@ -1,0 +1,69 @@
+{% load otree %}
+
+{% block title %}
+Welcome to the survey “When Algorithms Decide: Expectations of Explanations for ADM Systems”
+{% endblock %}
+
+{% block content %}
+
+<p>
+Dear participant,
+</p>
+
+<p>
+Thank you very much for taking part in a study conducted by the Department of Linguistic Science Research.
+</p>
+
+<p>
+This survey focuses on explanations for decisions made by ADM systems.
+ADM systems, or Automatic Decision-Making Systems, are computer programs that generate decisions based on statistical analysis of input data. Their areas of application are diverse. For example, an ADM system can be used to generate a credit decision based on a loan application. In this case, the ADM system takes application data—such as monthly income and the requested loan amount—as input and calculates whether the loan should be approved or rejected.
+</p>
+
+<p>
+A similar process can be used for grading written exams: here, the text of the exam serves as the input, and features such as the use of technical terms and the structure of the text are used to calculate a grade.
+</p>
+
+<p>
+To make such decisions, ADM systems are trained using data from the past (e.g., loan applications and credit decisions, exams and grades, hospital applications and reimbursement decisions, etc.). Training means that ADM systems are exposed to large amounts of data and adjust their calculations in order to reproduce decisions that were made in the past. For example, you may receive a positive credit decision if a person with a similar personal profile and a similar loan request has previously received a loan and successfully repaid it.
+</p>
+
+<p>
+Once trained, ADM systems can make decisions reliably. However, this is not always the case. In addition, it is often not transparent how these systems arrive at their decisions. The mathematical models used in ADM systems are frequently so complex that it is not possible to fully trace or understand their decision-making processes. In the future, consumers are therefore expected to receive information when ADM systems are used that makes these decisions more understandable. However, what exactly this information should look like and how extensive it should be is still unclear.
+</p>
+
+<p>
+In the following, you will be asked to imagine yourself in several scenarios in which an ADM system makes a decision. Your task is to indicate, for each scenario, which information you would need in order to accept or contest the automated decision.
+</p>
+
+<p>
+Participation in this survey involves <strong>no unusual risks or burdens</strong>. The survey consists of <strong>three questions</strong> and takes approximately <strong>10–15 minutes</strong> to complete. For your participation, you will receive the compensation amount specified on Prolific.
+</p>
+
+<button class="btn btn-primary">
+Next
+</button>
+
+<style>
+/* Desktop default */
+body {
+    background-color: white;
+}
+
+/* Mobile-only test */
+@media (max-width: 768px) {
+    body {
+        font-size: 20px !important;
+    }
+
+    .btn-primary, .otree-btn-next {
+        width: 100% !important;
+        padding: 15px !important;
+        font-size: 22px !important;
+        border-radius: 10px;
+        margin-top: 20px;
+        background-color: #007bff;
+    }
+}
+</style>
+
+{% endblock %}

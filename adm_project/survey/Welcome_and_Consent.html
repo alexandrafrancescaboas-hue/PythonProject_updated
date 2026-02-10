@@ -1,0 +1,88 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+Einwilligung zur Teilnahme
+{% endblock %}
+
+{% block content %}
+
+<p>
+Bitte lesen Sie sich die folgenden Informationen sorgfältig durch.
+</p>
+
+<p>
+Die Teilnahme an dieser Umfrage ist <strong>freiwillig.</strong> Sie können die Beantwortung einzelner Fragen jederzeit überspringen oder die Umfrage ohne Angabe von Gründen abbrechen, ohne dass Ihnen daraus Nachteile entstehen. Falls Sie die Umfrage ohne Angabe von Gründen abbrechen möchten, dann schließen Sie hierzu bitte einfach das Browserfenster. Wir möchten Sie darauf hinweisen, dass bei vorzeitigem Abbruch der Umfrage, kein Abschluss der Umfrage möglich ist und daher kein Anspruch auf eine Vergütung besteht.
+</p>
+
+<p>
+Die Umfrage erfolgt <strong>anonym.</strong> Es werden keine personenbezogenen Daten erhoben, die einen Rückschluss auf Ihre Identität zulassen (z. B. Name, E-Mail-Adresse oder IP-Adresse). Da die Erhebung und Speicherung Ihrer Daten anonym erfolgt und demzufolge keinen Rückschluss auf die individuelle Person möglich macht, ist die Identifikation und demzufolge Löschung nicht möglich. Auch bei einem vorzeitigen Abbruch ist die Löschung der erhobenen Daten nicht möglich. Die Daten werden sicher gespeichert und nur den für das Forschungsprojekt verantwortlichen Personen zugänglich gemacht. Eine Weitergabe der Rohdaten an Dritte erfolgt nicht. Die Speicherung der Daten erfolgt gemäß den geltenden datenschutzrechtlichen Bestimmungen und beträgt mindestens 10 Jahre.
+</p>
+
+<p>
+Die erhobenen Daten werden ausschließlich zu <strong>wissenschaftlichen Zwecken</strong> verwendet. Die Ergebnisse können in aggregierter oder anonymisierter Form im Rahmen wissenschaftlicher Arbeiten, Publikationen oder Präsentationen veröffentlicht werden. Einzelne Antworten sind dabei nicht auf einzelne Personen zurückführbar.
+</p>
+
+<p>
+Die Durchführung dieser Umfrage folgt den <strong>Empfehlungen der Deutschen Forschungsgemeinschaft (DFG)</strong> zur Sicherstellung von Qualität und Transparenz in der Forschung.
+</p>
+
+<p>
+<strong>Verantwortlich</strong> für die Durchführung dieser Studie ist:
+</p>
+
+<p style="margin-bottom: 0;">
+<strong>Alexandra Francesca Boas </strong>
+</p>
+
+<p style="margin-bottom: 0;">
+alexandra.boas@zu.de
+</p>
+
+<p style="margin-bottom: 0;">
+Zeppelin Universität
+</p>
+
+<p style="margin-bottom: 0;">
+Lehrstuhl für Sozial- & Wirtschaftspsychologie
+</p>
+
+<p style="margin-bottom: 0;">
+Am Seemooser Horn 20
+</p>
+
+<p>
+88045 Friedrichshafen
+</p>
+
+{% formfield player.Welcome_and_Consent label="Ich bin <strong>mindestens 18 Jahre alt</strong> und erkläre mich mit der Teilnahme an der Studie <strong>einverstanden.</strong>" %}
+
+<button class="btn btn-primary">
+Ich stimme zu und möchte fortfahren
+</button>
+
+<style>
+/* Desktop default */
+body {
+    background-color: white;
+}
+
+/* Mobile-only test */
+@media (max-width: 768px) {
+    body {
+        font-size: 20px !important;
+    }
+
+    .btn-primary, .otree-btn-next {
+        width: 100% !important;
+        padding: 15px !important;
+        font-size: 22px !important;
+        border-radius: 10px;
+        margin-top: 20px;
+        background-color: #007bff;
+    }
+}
+</style>
+
+
+{% endblock %}

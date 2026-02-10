@@ -1,0 +1,61 @@
+{% load otree %}
+
+
+{% block title %}
+Willkommen zu der Umfrage „Wenn Algorithmen entscheiden: Erwartungen an Erklärungen von ADM-Systemen“
+{% endblock %}
+
+{% block content %}
+
+<p>
+Liebe Teilnehmerin, lieber Teilnehmer,
+
+<p>
+Vielen Dank für Ihre Teilnahme an einer Studie des Fachbereichs für linguistische Wissenschaftsforschung.
+</p>
+
+<p>
+In der folgenden Umfrage geht es um Erklärungen für die Entscheidungen von ADM-Systemen.
+ADM-Systeme oder automatische Entscheidungssysteme (engl. Automatic Decision-Making Systems) sind Computerprogramme, die mithilfe von Statistik aus Eingabedaten eine Entscheidung generieren. Ihre Anwendungsmöglichkeiten sind dabei vielfältig. Ein ADM-System kann zum Beispiel benutzt werden, um aus einem Kreditantrag eine Kreditentscheidung zu generieren. Das ADM-System nimmt hierbei die Daten des Antrags, zum Beispiel ein monatliches Gehalt und die Höhe des Kredits, als Eingabe und berechnet daraus dann, ob ein Kredit genehmigt werden sollte oder nicht.
+
+Ähnlich könnte eine Notenvergabe bei einer Klassenarbeit funktionieren: Hierbei ist der Text der Arbeit die Eingabe, und aus Textbausteinen wie zum Beispiel verwendeten Fachbegriffen und der Struktur des Textes wird dann eine Note berechnet.
+
+Um solche Entscheidungen berechnen zu können, werden ADM-Systeme mit Daten (Kreditanträge und Kreditentscheidungen, Klausuren und Noten, Anträge bei Krankenhäusern und Entscheidungen zur Kostenübernahme, …) aus der Vergangenheit trainiert. Trainieren bedeutet hier, dass ADM-Systeme sehr viele Daten sehen und ihre Berechnungen anpassen, um für diese Daten die Entscheidungen zu treffen, die bereits in der Vergangenheit getroffen wurden. Zum Beispiel sollten Sie dann eine positive Kreditentscheidung erhalten, wenn jemand mit einem ähnlichen persönlichen Profil und einem ähnlichen Wunschkredit in der Vergangenheit ebenfalls einen Kredit erhalten und diesen erfolgreich zurückgezahlt hat.
+
+Sind solche ADM-Systeme erst einmal trainiert, können sie Entscheidungen zuverlässig treffen. Allerdings ist dies nicht immer der Fall. Zusätzlich ist es nicht immer ersichtlich, wie diese Systeme ihre Entscheidungen treffen. Die in ADM-Systemen verwendeten mathematischen Modelle sind oft so komplex, dass es nicht möglich ist, ihre Entscheidungen vollständig nachzuvollziehen. In Zukunft sollen Verbraucher:innen daher bei der Anwendung von ADM-Systemen Informationen erhalten, die diese Entscheidungen nachvollziehbar machen. Wie diese Informationen genau aussehen sollen und welchen Umfang sie haben, ist bislang jedoch noch ungeklärt.
+
+Im Folgenden werden Sie sich daher in verschiedene Szenarien hineinversetzen, in denen ein ADM-System eine Entscheidung trifft. Ihre Aufgabe ist es, für jedes dieser Szenarien anzugeben, welche Informationen Sie benötigen, um die automatische Entscheidung akzeptieren oder anfechten zu können.
+</p>
+
+<p>
+Die Umfrage ist mit <strong>keinen ungewöhnlichen Belastungen und Risiken</strong> für Sie verbunden. Die Umfrage <strong>umfasst 3 Fragen</strong> und dauert <strong>etwa 10–15 Minuten.</strong> Für Ihre Teilnahme an der Umfrage erhalten Sie den auf Prolific angegebenen Vergütungsbetrag.
+</p>
+
+<button class="btn btn-primary">
+Weiter
+</button>
+
+<style>
+/* Desktop default */
+body {
+    background-color: white;
+}
+
+/* Mobile-only test */
+@media (max-width: 768px) {
+    body {
+        font-size: 20px !important;
+    }
+
+    .btn-primary, .otree-btn-next {
+        width: 100% !important;
+        padding: 15px !important;
+        font-size: 22px !important;
+        border-radius: 10px;
+        margin-top: 20px;
+        background-color: #007bff;
+    }
+}
+</style>
+
+{% endblock %}

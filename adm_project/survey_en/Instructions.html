@@ -1,0 +1,71 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+Instructions “When Algorithms Decide: Expectations of Explanations for ADM Systems”
+{% endblock %}
+
+{% block content %}
+
+<p>
+<strong>How the survey works:</strong>
+</p>
+
+<p>
+On the following pages, you will be presented with <strong>open-ended questions</strong> and <strong>various scenarios</strong> in which an automatic decision-making system (ADM system) makes a decision.
+</p>
+
+<p>
+For each question and scenario, we ask you to respond <strong>in your own words</strong> and to describe which information you would need in order to understand, accept, or contest the decision.
+</p>
+
+<p>
+<strong>Important notes:</strong>
+</p>
+
+<ul>
+    <li>There are <strong>no right or wrong answers</strong>.</li>
+    <li>We are interested in your <strong>personal thoughts and assessments</strong>.</li>
+    <li>Please answer as <strong>honestly and in as much detail</strong> as you wish.</li>
+    <li>You may <strong>skip any question</strong> if you do not wish to answer it.</li>
+</ul>
+
+<p>
+<strong>Procedure:</strong>
+</p>
+
+<ul>
+    <li>Each question appears on a <strong>separate page</strong>.</li>
+    <li>Click <strong>“Next”</strong> to proceed to the next question.</li>
+    <li>The survey consists of <strong>three open-ended questions</strong> and takes approximately <strong>10–15 minutes</strong> to complete.</li>
+</ul>
+
+<button class="btn btn-primary">
+Start survey
+</button>
+
+<style>
+/* Desktop default */
+body {
+    background-color: white;
+}
+
+/* Mobile-only test */
+@media (max-width: 768px) {
+    body {
+        font-size: 20px !important;
+    }
+
+
+    .btn-primary, .otree-btn-next {
+        width: 100% !important;
+        padding: 15px !important;
+        font-size: 22px !important;
+        border-radius: 10px;
+        margin-top: 20px;
+        background-color: #007bff;
+    }
+}
+</style>
+
+{% endblock %}

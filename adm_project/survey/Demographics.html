@@ -1,0 +1,145 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+Demografische Angaben
+{% endblock %}
+
+{% block content %}
+
+<p>
+Die folgenden Fragen sind freiwillig und helfen uns, die Antworten besser einzuordnen. Ihre Angaben bleiben freiwillig und anonym. Falls Sie keine Angaben machen möchten, dann bitte überspringen Sie die jeweiligen Fragen.
+</p>
+
+
+{{ formfield 'age_group' }}
+
+
+{{ formfield 'gender' }}
+
+
+{{ formfield 'current_student' }}
+
+
+    <div id="if_student_box" style="display: none; margin-left: 20px;">
+        {{ formfield 'if_student' }}
+    </div>
+
+
+{{ formfield 'current_vocational_training' }}
+
+
+{{ formfield 'education' }}
+
+
+{{ formfield 'employment' }}
+
+<div class="likert-mobile">
+    {{ formfield 'trust_in_adm' }}
+</div>
+
+<div class="likert-mobile">
+    {{ formfield 'familiarity_with_adm' }}
+</div>
+
+{{ formfield 'usage_ADM' }}
+
+
+    <div id="if_usage_ADM_box" style="display: none; margin-left: 20px;">
+        {{ formfield 'if_usage_ADM' }}
+    </div>
+
+
+{{ formfield 'self_usage_ADM' }}
+
+{{ formfield 'future_ADM' }}
+
+<button class="btn btn-primary">
+Weiter
+</button>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function toggleStudentBox() {
+        const studentBox = document.getElementById('if_student_box');
+        const studentInput = document.querySelector('input[name="current_student"][value="1"]');
+        if (studentInput && studentInput.checked) {
+            studentBox.style.display = 'block';
+        } else {
+            studentBox.style.display = 'none';
+        }
+    }
+
+    function toggleUsageBox() {
+        const usageBox = document.getElementById('if_usage_ADM_box');
+        const usageInput = document.querySelector('input[name="usage_ADM"][value="1"]');
+        if (usageInput && usageInput.checked) {
+            usageBox.style.display = 'block';
+        } else {
+            usageBox.style.display = 'none';
+        }
+    }
+
+
+    document.querySelectorAll('input[name="current_student"]').forEach(el => {
+        el.addEventListener('change', toggleStudentBox);
+    });
+    document.querySelectorAll('input[name="usage_ADM"]').forEach(el => {
+        el.addEventListener('change', toggleUsageBox);
+    });
+
+
+    toggleStudentBox();
+    toggleUsageBox();
+</script>
+
+<style>
+@media (max-width: 768px) {
+    body {
+        font-size: 20px !important;
+    }
+
+    .btn-primary, .otree-btn-next {
+        width: 100% !important;
+        padding: 15px !important;
+        font-size: 22px !important;
+        border-radius: 10px;
+        margin-top: 20px;
+        background-color: #007bff;
+    }
+
+
+    .likert-mobile .form-check-inline {
+        display: flex !important;
+        flex-direction: row;
+        width: 100%;
+        margin-bottom: 12px;
+        margin-right: 0 !important;
+    }
+
+
+    .likert-mobile .form-check-inline:after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+
+
+    .likert-mobile input[type="radio"] {
+        transform: scale(1.0);
+        margin-right: 15px;
+    }
+
+
+    .likert-mobile .form-check-label {
+        font-size: 20px;
+        cursor: pointer;
+    }
+}
+</style>
+
+{% endblock %}
+
+

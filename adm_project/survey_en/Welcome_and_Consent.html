@@ -1,0 +1,87 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+Consent to Participate
+{% endblock %}
+
+{% block content %}
+
+<p>
+Please read the following information carefully.
+</p>
+
+<p>
+Participation in this survey is <strong>voluntary</strong>. You may skip individual questions at any time or withdraw from the survey without providing any reason and without suffering any disadvantages. If you wish to withdraw from the survey, please simply close the browser window. Please note that if you withdraw before completing the survey, it will not be considered completed and you will therefore not be entitled to compensation.
+</p>
+
+<p>
+The survey is conducted <strong>anonymously</strong>. No personal data that would allow conclusions to be drawn about your identity (e.g., name, email address, or IP address) will be collected. Since data collection and storage are anonymous and do not allow identification of individual participants, it is not possible to identify or delete individual data records. Even in the event of early withdrawal, deletion of the collected data is not possible. The data will be stored securely and will only be accessible to persons responsible for the research project. The raw data will not be shared with third parties. Data storage complies with applicable data protection regulations and will be retained for at least [… ] years.
+</p>
+
+<p>
+The collected data will be used exclusively for <strong>scientific purposes</strong>. The results may be published in aggregated or anonymized form as part of scientific papers, publications, or presentations (e.g., via […]). Individual responses cannot be traced back to individual participants.
+</p>
+
+<p>
+This study is conducted in accordance with the <strong>recommendations of the German Research Foundation (DFG)</strong> to ensure quality and transparency in research.
+</p>
+
+<p>
+<strong>Responsible</strong> for conducting this study is:
+</p>
+
+<p style="margin-bottom: 0;">
+<strong>Alexandra Francesca Boas</strong>
+</p>
+
+<p style="margin-bottom: 0;">
+alexandra.boas@zu.de
+</p>
+
+<p style="margin-bottom: 0;">
+Zeppelin University
+</p>
+
+<p style="margin-bottom: 0;">
+Chair of Social & Economic Psychology
+</p>
+
+<p style="margin-bottom: 0;">
+Am Seemooser Horn 20
+</p>
+
+<p>
+88045 Friedrichshafen, Germany
+</p>
+
+{% formfield player.Welcome_and_Consent label="I am <strong>at least 18 years old</strong> and I <strong>agree</strong> to participate in this study." %}
+
+<button class="btn btn-primary">
+I agree and would like to continue
+</button>
+
+<style>
+/* Desktop default */
+body {
+    background-color: white;
+}
+
+/* Mobile-only test */
+@media (max-width: 768px) {
+    body {
+        font-size: 20px !important;
+    }
+
+    .btn-primary, .otree-btn-next {
+        width: 100% !important;
+        padding: 15px !important;
+        font-size: 22px !important;
+        border-radius: 10px;
+        margin-top: 20px;
+        background-color: #007bff;
+    }
+}
+</style>
+
+{% endblock %}

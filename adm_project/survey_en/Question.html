@@ -1,0 +1,70 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block content %}
+
+<p><strong style="font-size:1.2em;">Question {{ question_number }}</strong></p>
+
+<p style="margin-left: 20px;">
+    {{ question_text|safe }}
+</p>
+
+<!-- Render the correct field -->
+{% if answer_field == "answer_1" %}
+    {% formfield player.answer_1 %}
+{% elif answer_field == "answer_2" %}
+    {% formfield player.answer_2 %}
+{% elif answer_field == "answer_3" %}
+    {% formfield player.answer_3 %}
+{% endif %}
+
+<button class="btn btn-primary">Next</button>
+
+<!-- Styling -->
+<style>
+textarea {
+    width: 100%;
+    height: 200px;
+    font-size: 16px;
+}
+</style>
+
+<!-- Prevent copy & paste -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('textarea').forEach(function (el) {
+        el.addEventListener('paste', function (e) {
+            e.preventDefault();
+            alert("Please enter your response yourself (copy and paste is disabled).");
+        });
+    });
+});
+</script>
+
+<style>
+/* Desktop default */
+body {
+    background-color: white;
+}
+
+/* Mobile-only test */
+@media (max-width: 768px) {
+
+    body {
+        font-size: 20px !important;
+    }
+
+    .btn-primary, .otree-btn-next {
+        width: 100% !important;
+        padding: 15px !important;
+        font-size: 22px !important;
+        border-radius: 10px;
+        margin-top: 20px;
+        background-color: #007bff;
+    }
+}
+</style>
+
+{% endblock %}
+
+
