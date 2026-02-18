@@ -1,39 +1,97 @@
+{% extends "global/Page.html" %}
 {% load otree %}
 
+{{ block title }}
+    <h1>Willkommen zur Umfrage „Wenn Algorithmen entscheiden: Erwartungen an Erklärungen von ADM-Systemen“</h1>
+{{ endblock }}
 
-{% block title %}
-Willkommen zu der Umfrage „Wenn Algorithmen entscheiden: Erwartungen an Erklärungen von ADM-Systemen“
-{% endblock %}
+{{ block content }}
+<div class="box">
 
-{% block content %}
+    <p>
+        Diese Studie ist Teil des Projekts <i>Transparency of Algorithmic Decision-Making Systems (TrADeMaS)</i>,
+        durchgeführt von dem Karlsruher Institut für Technologie,
+        der <b> Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau</b>,
+        der <b>Zeppelin Universität Friedrichshafen</b>
+        und dem <b>Deutschen Forschungszentrum für Künstliche Intelligenz (DFKI)</b>.
+    </p>
 
-<p>
-Liebe Teilnehmerin, lieber Teilnehmer,
+    <p>
+        In dieser Studie geht es um <b>automatische Entscheidungssysteme (ADM-Systeme)</b> und
+        wie Menschen die Entscheidungen solcher Systeme verstehen und nachvollziehen.
+    </p>
 
-<p>
-Vielen Dank für Ihre Teilnahme an einer Studie des Fachbereichs für linguistische Wissenschaftsforschung.
-</p>
+    <p class="p-ul"><strong>Die Studie besteht aus den folgenden Teilen:</strong></p>
+    <ol>
+        <li><b>Einführung:</b> Einführende Erklärung, was man unter ADM-Systeme versteht und wie sie Entscheidungen treffen.</li>
+        <li><b>Instruktionen:</b> Hinweise, wie Sie die folgenden Fragen und Szenarien bearbeiten sollen.</li>
+        <li><b>Hauptstudie:</b> Beantwortung von offenen Fragen und Fragen zu verschiedenen Szenarien, in denen ein ADM-System eine Entscheidung trifft.</li>
+        <li><b>Abschlussfragebogen:</b> Feedback und demografische Daten.</li>
+    </ol>
 
-<p>
-In der folgenden Umfrage geht es um Erklärungen für die Entscheidungen von ADM-Systemen.
-ADM-Systeme oder automatische Entscheidungssysteme (engl. Automatic Decision-Making Systems) sind Computerprogramme, die mithilfe von Statistik aus Eingabedaten eine Entscheidung generieren. Ihre Anwendungsmöglichkeiten sind dabei vielfältig. Ein ADM-System kann zum Beispiel benutzt werden, um aus einem Kreditantrag eine Kreditentscheidung zu generieren. Das ADM-System nimmt hierbei die Daten des Antrags, zum Beispiel ein monatliches Gehalt und die Höhe des Kredits, als Eingabe und berechnet daraus dann, ob ein Kredit genehmigt werden sollte oder nicht.
+    <p><b>Bezahlung:</b> Ihre Vergütung entspricht dem auf Prolific angegebenen Vergütungsbetrag in Höhe von 6 Euro.</p>
 
-Ähnlich könnte eine Notenvergabe bei einer Klassenarbeit funktionieren: Hierbei ist der Text der Arbeit die Eingabe, und aus Textbausteinen wie zum Beispiel verwendeten Fachbegriffen und der Struktur des Textes wird dann eine Note berechnet.
+    <p><b>Dauer der Studie:</b> Die Teilnahme dauert ungefähr <b>25-30 Minuten</b>. Ihre Antworten bleiben <b>anonym</b> und werden <b>ausschließlich für wissenschaftliche Zwecke</b> verwendet. Die Verarbeitung erfolgt gemäß der <b>DSGVO</b>.</p>
 
-Um solche Entscheidungen berechnen zu können, werden ADM-Systeme mit Daten (Kreditanträge und Kreditentscheidungen, Klausuren und Noten, Anträge bei Krankenhäusern und Entscheidungen zur Kostenübernahme, …) aus der Vergangenheit trainiert. Trainieren bedeutet hier, dass ADM-Systeme sehr viele Daten sehen und ihre Berechnungen anpassen, um für diese Daten die Entscheidungen zu treffen, die bereits in der Vergangenheit getroffen wurden. Zum Beispiel sollten Sie dann eine positive Kreditentscheidung erhalten, wenn jemand mit einem ähnlichen persönlichen Profil und einem ähnlichen Wunschkredit in der Vergangenheit ebenfalls einen Kredit erhalten und diesen erfolgreich zurückgezahlt hat.
+    <p style="margin-top: 1em;">
+        <b>Wichtig:</b> Sie erhalten Ihre Bezahlung nur, wenn Sie <u>alle Fragen der Hauptstudie und den abschließenden Fragebogen vollständig ausfüllen</u>.
 
-Sind solche ADM-Systeme erst einmal trainiert, können sie Entscheidungen zuverlässig treffen. Allerdings ist dies nicht immer der Fall. Zusätzlich ist es nicht immer ersichtlich, wie diese Systeme ihre Entscheidungen treffen. Die in ADM-Systemen verwendeten mathematischen Modelle sind oft so komplex, dass es nicht möglich ist, ihre Entscheidungen vollständig nachzuvollziehen. In Zukunft sollen Verbraucher:innen daher bei der Anwendung von ADM-Systemen Informationen erhalten, die diese Entscheidungen nachvollziehbar machen. Wie diese Informationen genau aussehen sollen und welchen Umfang sie haben, ist bislang jedoch noch ungeklärt.
+    <div class="box" style="margin-top: 20px;">
+        <details>
+            <summary style="cursor: pointer; font-weight: bold; font-size: 1.1em;">
+                Klicken Sie hier, um die Einverständniserklärung anzuzeigen
+            </summary>
+            <p class="p-up">Sie nehmen an einer wissenschaftlichen Online-Studie teil, gehostet mit oTree auf Heroku.</p>
+            <p class="p-middle">Heroku wird von Salesforce betrieben (415 Mission St, San Francisco, CA, USA).</p>
+            <p class="p-middle">Es werden keine personenbezogenen Daten für die Studie erhoben. Technische Daten wie IP-Adresse oder Zeitstempel werden von Heroku verarbeitet, nicht von uns.</p>
+            <p class="p-midlle">Die Teilnahme ist freiwillig und kann jederzeit abgebrochen werden. Schließen Sie dazu bitte einfach das Browserfenster.</p>
+            <p class="p-down">Bei Fragen wenden Sie sich bitte an: <b>Alexandra Francesca Boas, Zeppelin Universität</b>, <a href="mailto:alexandra.boas@zu.de">alexandra.boas@zu.de</a>.</p>
+        </details>
+    </div>
 
-Im Folgenden werden Sie sich daher in verschiedene Szenarien hineinversetzen, in denen ein ADM-System eine Entscheidung trifft. Ihre Aufgabe ist es, für jedes dieser Szenarien anzugeben, welche Informationen Sie benötigen, um die automatische Entscheidung akzeptieren oder anfechten zu können.
-</p>
+    <p><b>Mit dem Klick auf „Ich stimme zu und möchte fortfahren“ erklären Sie sich mit der Teilnahme unter den genannten Bedingungen einverstanden.</b> Falls Sie an der Studie nicht teilnehmen möchten, dann schließen Sie bitte einfach das Browserfenster.</p>
 
-<p>
-Die Umfrage ist mit <strong>keinen ungewöhnlichen Belastungen und Risiken</strong> für Sie verbunden. Die Umfrage <strong>umfasst 3 Fragen</strong> und dauert <strong>etwa 10–15 Minuten.</strong> Für Ihre Teilnahme an der Umfrage erhalten Sie den auf Prolific angegebenen Vergütungsbetrag.
-</p>
+
+{% formfield player.Welcome_and_Consent label="Ich bin <strong>mindestens 18 Jahre alt</strong> und Ich <strong>stimme zu</strong> an dieser Studie teilzunehmen." %}
+
 
 <button class="btn btn-primary">
-Weiter
+Ich stimme zu und möchte fortfahren
 </button>
+
+<style>
+textarea {
+    width: 100%;
+    height: 200px;
+    font-size: 16px;
+}
+
+.p-up {
+    margin-top: 20px;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+.p-middle {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+.p-down {
+    margin-top: -5px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+ul {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 3px;
+}
+</style>
 
 <style>
 /* Desktop default */

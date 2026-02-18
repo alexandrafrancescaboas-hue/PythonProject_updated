@@ -1,0 +1,61 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+Comprehension Questions: Introduction to Automated Decision-Making Systems
+{% endblock %}
+
+{% block content %}
+
+<div style="margin-bottom: 15px; line-height: 1.5em;">
+    You will now be asked some short comprehension questions about <strong>Automated Decision-Making Systems (ADM systems)</strong> before beginning the survey.
+    Please read each question carefully and select the correct answer by clicking the corresponding radio button.
+</div>
+
+<p style="font-weight: bold; margin-bottom: 5px;">Comprehension Questions:</p>
+
+<p>1. Please select the <u>correct</u> answer:</p>
+{{ form.understanding_q1 }}
+
+<p>2. Please select the <u>correct</u> answer:</p>
+{{ form.understanding_q2 }}
+
+<p>3. Please select the <u>correct</u> answer:</p>
+{{ form.understanding_q3 }}
+
+<p>4. Please select the <u>correct</u> answer:</p>
+{{ form.understanding_q4 }}
+
+<p>5. Please select the <u>correct</u> answer:</p>
+{{ form.understanding_q5 }}
+
+<p>6. Please select the <u>correct</u> answer:</p>
+{{ form.understanding_q6 }}
+
+<p>7. Please select the <u>correct</u> answer:</p>
+{{ form.understanding_q7 }}
+
+<p>8. Please select the <u>correct</u> answer:</p>
+{{ form.understanding_q8 }}
+
+<button class="btn btn-primary">Continue</button>
+
+<style>
+/* Existing Styles */
+textarea {
+    width: 100%;
+    height: 200px;
+    font-size: 16px;
+}
+
+p {
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.btn-primary {
+    margin-top: 20px;
+}
+</style>
+
+{% endblock %}

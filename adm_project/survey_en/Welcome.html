@@ -1,47 +1,96 @@
+{% extends "global/Page.html" %}
 {% load otree %}
 
-{% block title %}
-Welcome to the survey “When Algorithms Decide: Expectations of Explanations for ADM Systems”
-{% endblock %}
+{{ block title }}
+    <h1>Welcome to the survey "When Algorithms Decide: Expectations for Explanations from ADM Systems"</h1>
+{{ endblock }}
 
-{% block content %}
+{{ block content }}
+<div class="box">
 
-<p>
-Dear participant,
-</p>
+    <p>
+        This study is part of the project <i>Transparency of Algorithmic Decision-Making Systems (TrADeMaS)</i>,
+        conducted by the Karlsruhe Institute of Technology,
+        <b>University of Kaiserslautern-Landau</b>,
+        <b>Zeppelin University Friedrichshafen</b>,
+        and the <b>German Research Center for Artificial Intelligence (DFKI)</b>.
+    </p>
 
-<p>
-Thank you very much for taking part in a study conducted by the Department of Linguistic Science Research.
-</p>
+    <p>
+        The study focuses on <b>automated decision-making systems (ADM systems)</b> and
+        how people understand and make sense of the decisions these systems make.
+    </p>
 
-<p>
-This survey focuses on explanations for decisions made by ADM systems.
-ADM systems, or Automatic Decision-Making Systems, are computer programs that generate decisions based on statistical analysis of input data. Their areas of application are diverse. For example, an ADM system can be used to generate a credit decision based on a loan application. In this case, the ADM system takes application data—such as monthly income and the requested loan amount—as input and calculates whether the loan should be approved or rejected.
-</p>
+    <p class="p-ul"><strong>The study consists of the following parts:</strong></p>
+    <ol>
+        <li><b>Introduction:</b> Overview of ADM systems and how they make decisions.</li>
+        <li><b>Instructions:</b> Guidelines on how to answer the following questions and scenarios.</li>
+        <li><b>Main study:</b> Answering open questions and scenario-based questions in which an ADM system makes a decision.</li>
+        <li><b>Final questionnaire:</b> Feedback and demographic information.</li>
+    </ol>
 
-<p>
-A similar process can be used for grading written exams: here, the text of the exam serves as the input, and features such as the use of technical terms and the structure of the text are used to calculate a grade.
-</p>
+    <p><b>Compensation:</b> You will be paid €6, as indicated on Prolific.</p>
 
-<p>
-To make such decisions, ADM systems are trained using data from the past (e.g., loan applications and credit decisions, exams and grades, hospital applications and reimbursement decisions, etc.). Training means that ADM systems are exposed to large amounts of data and adjust their calculations in order to reproduce decisions that were made in the past. For example, you may receive a positive credit decision if a person with a similar personal profile and a similar loan request has previously received a loan and successfully repaid it.
-</p>
+    <p><b>Study duration:</b> Participation will take approximately <b>25–30 minutes</b>. Your answers will remain <b>anonymous</b> and will be used <b>exclusively for research purposes</b>. Data processing follows <b>GDPR</b> regulations.</p>
 
-<p>
-Once trained, ADM systems can make decisions reliably. However, this is not always the case. In addition, it is often not transparent how these systems arrive at their decisions. The mathematical models used in ADM systems are frequently so complex that it is not possible to fully trace or understand their decision-making processes. In the future, consumers are therefore expected to receive information when ADM systems are used that makes these decisions more understandable. However, what exactly this information should look like and how extensive it should be is still unclear.
-</p>
+    <p style="margin-top: 1em;">
+        <b>Important:</b> You will only receive compensation if you <u>complete all questions in the main study and the final questionnaire in full</u>.
+    </p>
 
-<p>
-In the following, you will be asked to imagine yourself in several scenarios in which an ADM system makes a decision. Your task is to indicate, for each scenario, which information you would need in order to accept or contest the automated decision.
-</p>
+    <div class="box" style="margin-top: 20px;">
+        <details>
+            <summary style="cursor: pointer; font-weight: bold; font-size: 1.1em;">
+                Click here to view the consent form
+            </summary>
+            <p class="p-up">You are participating in an online research study hosted on oTree via Heroku.</p>
+            <p class="p-middle">Heroku is operated by Salesforce (415 Mission St, San Francisco, CA, USA).</p>
+            <p class="p-middle">No personally identifiable information is collected for this study. Technical data such as IP address or timestamps are processed by Heroku, not by us.</p>
+            <p class="p-middle">Participation is voluntary and can be stopped at any time. To do so, simply close your browser window.</p>
+            <p class="p-down">If you have any questions, please contact: <b>Alexandra Francesca Boas, Zeppelin University</b>, <a href="mailto:alexandra.boas@zu.de">alexandra.boas@zu.de</a>.</p>
+        </details>
+    </div>
 
-<p>
-Participation in this survey involves <strong>no unusual risks or burdens</strong>. The survey consists of <strong>three questions</strong> and takes approximately <strong>10–15 minutes</strong> to complete. For your participation, you will receive the compensation amount specified on Prolific.
-</p>
+    <p><b>By clicking "I agree and want to continue," you confirm your consent to participate under the stated conditions.</b> If you do not wish to participate, please close your browser window.</p>
+
+{% formfield player.Welcome_and_Consent label="I am <strong>at least 18 years old</strong> and I <strong>agree</strong> to participate in this study." %}
 
 <button class="btn btn-primary">
-Next
+    I agree and want to continue
 </button>
+
+<style>
+textarea {
+    width: 100%;
+    height: 200px;
+    font-size: 16px;
+}
+
+.p-up {
+    margin-top: 20px;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+.p-middle {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+.p-down {
+    margin-top: -5px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+ul {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 3px;
+}
+</style>
 
 <style>
 /* Desktop default */
@@ -49,7 +98,7 @@ body {
     background-color: white;
 }
 
-/* Mobile-only test */
+/* Mobile-only adjustments */
 @media (max-width: 768px) {
     body {
         font-size: 20px !important;

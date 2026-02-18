@@ -71,7 +71,89 @@ class Player(BasePlayer):
         widget=widgets.RadioSelect,
     )
 
-#Page7.Additional Comments where we collect additional data about potential AI-usage or other thoughts on the survey itself
+#Page3
+    understanding_q1 = models.IntegerField(
+        choices=[
+            [1, "Ein Mensch, der Entscheidungen trifft"],
+            [2, "Ein Computerprogramm, das automatisch Entscheidungen generiert"],
+            [3, "Ein Algorithmus, der nur Vorhersagen trifft"],
+            [4, "Eine Datenbank, die Entscheidungen speichert"]
+        ],
+        widget=widgets.RadioSelect,
+    )
+
+    understanding_q2 = models.IntegerField(
+        choices=[
+            [1, "Wettervorhersagen"],
+            [2, "Kreditentscheidungen und Notenvergabe"],
+            [3, "Webseiten automatisch erstellen"],
+            [4, "Rezepte kochen"]
+        ],
+        widget=widgets.RadioSelect,
+    )
+
+    understanding_q3 = models.IntegerField(
+        choices=[
+            [1, "Um Entscheidungen zu treffen, die bereits in der Vergangenheit getroffen wurden"],
+            [2, "Um neue Daten zu löschen"],
+            [3, "Um Menschen zu ersetzen"],
+            [4, "Um Daten zu verschlüsseln"]
+        ],
+        widget=widgets.RadioSelect,
+    )
+
+    understanding_q4 = models.IntegerField(
+        choices=[
+            [1, "Ein Kredit wird automatisch vergeben, egal wie das Profil aussieht"],
+            [2, "Ein Kredit wird nur vergeben, wenn jemand mit ähnlichem Profil in der Vergangenheit erfolgreich war"],
+            [3, "Ein ADM-System entscheidet zufällig"],
+            [4, "ADM-Systeme lernen keine Muster aus der Vergangenheit"]
+        ],
+        widget=widgets.RadioSelect,
+    )
+
+    understanding_q5 = models.IntegerField(
+        choices=[
+            [1, "Sie haben zu wenig Daten und die Modelle sind komplex"],
+            [2, "Menschen stören die Systeme"],
+            [3, "Sie werden nur einmal trainiert"],
+            [4, "Sie arbeiten nur nachts"]
+        ],
+        widget=widgets.RadioSelect,
+    )
+
+    understanding_q6 = models.IntegerField(
+        choices=[
+            [1, "Die Daten werden falsch gespeichert"],
+            [2, "Die mathematischen Modelle sind komplex"],
+            [3, "ADM-Systeme verschlüsseln Entscheidungen"],
+            [4, "Sie arbeiten nur auf Papier"]
+        ],
+        widget=widgets.RadioSelect,
+    )
+
+    understanding_q7 = models.IntegerField(
+        choices=[
+            [1, "Die genaue Funktionsweise der Datenbank"],
+            [2, "Informationen, die Entscheidungen nachvollziehbar machen"],
+            [3, "Die persönlichen Daten anderer Teilnehmer:innen"],
+            [4, "Nichts, da ADM-Systeme geheim bleiben"]
+        ],
+        widget=widgets.RadioSelect,
+    )
+
+    understanding_q8 = models.IntegerField(
+        choices=[
+            [1, "Um ADM-Systeme zu programmieren"],
+            [2,
+             "Um zu bestimmen, welche Informationen sie benötigen, um Entscheidungen akzeptieren oder anfechten zu können"],
+            [3, "Um mathematische Modelle zu analysieren"],
+            [4, "Um die Studie abzuschließen ohne Fragen zu beantworten"]
+        ],
+        widget=widgets.RadioSelect,
+    )
+
+    #Page7.Additional Comments where we collect additional data about potential AI-usage or other thoughts on the survey itself
     additional_comments_text = models.LongStringField(
         blank=True,
         label="Gibt es noch weitere Gedanken, Erfahrungen oder Aspekte zu diesem Thema, die Sie gerne mit uns teilen möchten?"
@@ -83,16 +165,15 @@ class Player(BasePlayer):
             [0, 'Nein']
         ],
         widget=widgets.RadioSelect,
-        label="Haben Sie KI-Tools benutzt?"
+        label="Haben Sie KI-Tools wie z.B. ChatGPT, Google Gemini, Microsoft Copilot etc. benutzt?"
     )
     serious_answers = models.IntegerField(
         choices=[
-            [1, 'Ja'],
-            [0, 'Nein']
+            [1, 'Ich habe ernsthaft an der Umfrage teilgenommen.'],
+            [0, 'Ich habe nur durchgeklickt, bitte löschen Sie meine Daten.']
         ],
         widget=widgets.RadioSelect,
-        blank=True,
-        label="Haben Sie die gestellten Fragen in der Studie ernsthaft beantwortet?"
+        label="Es wäre sehr hilfreich, wenn Sie uns an dieser Stelle mitteilen könnten, ob Sie die Teilnahme ernsthaft durchgeführt haben, sodass wir Ihre Antworten für unsere wissenschaftliche Auswertung verwenden können, oder ob Sie nur durchgeklickt haben, um sich die Umfrage anzusehen."
     )
 
     ai_reflects_own_thoughts = models.IntegerField(
@@ -101,21 +182,28 @@ class Player(BasePlayer):
             [0, 'Nein']
         ],
         widget=widgets.RadioSelect,
-        blank=True,
         label="Falls Sie KI-Tools verwendet haben: Spiegeln die generierten Texte Ihre eigenen Gedanken wider?"
+    )
+
+    ai_reflects_own_thoughts_2 = models.StringField(
+        choices=['ChatGPT', 'Google Gemini', 'Microsoft Copilot', 'Andere'],
+        label="Falls Sie KI-Tools verwendet haben: Welche KI-Tools haben Sie verwendet?"
+    )
+
+    ai_reflects_own_thoughts_3 = models.StringField(
+        choices=['In Einer von drei Fragen', 'In Zwei von drei Fragen', 'Für alle Fragen'],
+        label="Falls Sie KI-Tools verwendet haben: Wie häufig haben Sie die KI-Tools zur Beantwortung der Fragen verwendet?"
     )
 
 
 #Page 8: General Demographics and collecting addtional data on trust, familiarity in/with AI etc.
     age_group = models.StringField(
-        choices=['18–24', '25–34', '35–44', '45–54', '55+', 'Keine Angabe'],
-        blank=True,
+        choices=['18–24', '25–34', '35–44', '45–54', '55-64', '65-74', '74+' 'Keine Angabe'],
         label= "Welcher Altersgruppe gehören Sie an?"
     )
 
     gender = models.StringField(
         choices=['Weiblich', 'Männlich', 'Nicht-binär', 'Eine andere Identität', 'Keine Angabe'],
-        blank=True,
         label="Wie beschreiben Sie Ihr Geschlecht?"
     )
 
@@ -125,13 +213,11 @@ class Player(BasePlayer):
             [0, 'Nein']
         ],
         widget=widgets.RadioSelect,
-        blank=True,
         label="Sind Sie derzeit als Student an einer Universität eingeschrieben?"
     )
 
     if_student = models.StringField(
         choices=['Bachelorprogramm', 'Masterprogramm', 'Doktorprogramm', 'Andere', 'Keine Angabe'],
-        blank=True,
         label="Falls Sie an einer Universität eingeschrieben sind, in welchen Studiengang sind Sie momentan eingeschrieben?"
     )
 
@@ -141,7 +227,6 @@ class Player(BasePlayer):
             [0, 'Nein']
         ],
         widget=widgets.RadioSelect,
-        blank=True,
         label="Befinden Sie sich derzeit in einer Ausbildung?"
     )
 
@@ -159,7 +244,6 @@ class Player(BasePlayer):
         'Anderes',
         'Keine Angabe'
         ],
-        blank=True,
         label="Was ist Ihr höchster Bildungsabschluss?"
     )
 
@@ -175,7 +259,6 @@ class Player(BasePlayer):
         'Andere',
         'Keine Angabe'
         ],
-        blank=True,
         label="Was ist Ihr derzeitiger Beschäftigungsstatus?"
     )
 
@@ -189,7 +272,6 @@ class Player(BasePlayer):
             [5, "Sehr hoch"]
         ],
         widget=widgets.RadioSelectHorizontal,
-        blank=True
     )
 
     familiarity_with_adm = models.IntegerField(
@@ -202,7 +284,6 @@ class Player(BasePlayer):
             [5, "Sehr hoch"]
         ],
         widget=widgets.RadioSelectHorizontal,
-        blank=True
     )
 
     usage_ADM = models.IntegerField(
@@ -211,7 +292,6 @@ class Player(BasePlayer):
             [0, 'Nein']
         ],
         widget=widgets.RadioSelect,
-        blank=True,
         label="Wurden ADM-Systeme (falls Ihnen bekannt) bereits schon einmal zur Entscheidungsfindung genutzt, von der Sie betroffen waren?"
     )
 
@@ -221,7 +301,6 @@ class Player(BasePlayer):
         'Indirekt (über Dritte)',
         'Keine Angabe'
         ],
-        blank=True,
         label="Falls Sie bereits schon einmal davon betroffen waren, waren die direkt (Selber) oder indirekt (über Dritte) betroffen?"
     )
 
@@ -231,7 +310,6 @@ class Player(BasePlayer):
             [0, 'Nein']
         ],
         widget=widgets.RadioSelect,
-        blank=True,
         label="Haben Sie ADM-Systeme bereits schon einmal selber benutzt zur Entscheidungsunterstützung?"
     )
 
@@ -241,7 +319,6 @@ class Player(BasePlayer):
             [0, 'Nein']
         ],
         widget=widgets.RadioSelect,
-        blank=True,
         label="Würden Sie sich in der Zukunft wünschen, dass mehr ADM-Systeme bei der Entscheidungsunterstützung eingesetzt werden?"
     )
 
@@ -287,16 +364,31 @@ def creating_session(subsession):
 
 ########################
 class Welcome(Page):     #page1
-    pass
-
-class Welcome_and_Consent(Page):       #page2
     form_model = 'player'
     form_fields = ['Welcome_and_Consent']
 
     def error_message(self, values):
         if not values['Welcome_and_Consent']:
-            return 'Sie müssen Ihre Zustimmung zur Teilnahme geben.'
+            return 'Herzlichen Dank für Ihr Interesse. Bitte schließen Sie einfach jetzt das Browserfenster. Falls Sie sich doch noch entschließen, an der Studie teilzunehmen, können Sie den Link erneut aufrufen.'
 
+class Welcome_and_Consent(Page):       #page2
+    pass
+
+class UnderstandingQ(Page):
+    form_model = 'player'
+    form_fields = [
+        'understanding_q1',
+        'understanding_q2',
+        'understanding_q3',
+        'understanding_q4',
+        'understanding_q5',
+        'understanding_q6',
+        'understanding_q7',
+        'understanding_q8'
+    ]
+
+    def vars_for_template(self):
+        return dict()
 
 class Instructions(Page):     #page3
     pass
@@ -379,6 +471,8 @@ class Additional_Comments(Page):     #page7
     form_fields = [
         'ai_tools_used',             # the main question (Yes/No)
         'ai_reflects_own_thoughts', # follow-up if True
+        'ai_reflects_own_thoughts_2',
+        'ai_reflects_own_thoughts_3',
         'additional_comments_text',
         'serious_answers',
     ]
@@ -415,6 +509,7 @@ class Finish(Page):    #page10
 page_sequence = [
     Welcome,
     Welcome_and_Consent,
+    UnderstandingQ,
     Instructions,
     Question1,
     Question2,

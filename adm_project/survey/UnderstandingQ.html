@@ -1,0 +1,64 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+Verständnisfragen: Einführung in Automatische Entscheidungssysteme
+{% endblock %}
+
+
+{% block content %}
+
+
+
+<div style="margin-bottom: 15px; line-height: 1.5em;">
+    Hier werden Ihnen kurze Verständnisfragen zu dem Text über <strong>Automatische Entscheidungssysteme (ADM-Systeme)</strong> gestellt, bevor Sie mit der Umfrage beginnen. Bitte lesen Sie sich diese Verständnisfragen sorgfältig durch und wählen Sie die richtige Antwort durch das Klicken auf das runde Kästchen aus.
+</div>
+
+<p style="font-weight: bold; margin-bottom: 5px;">Verständnisfragen:</p>
+
+<p>1. Bitte wählen Sie die <u>richtige</u> Antwort:</p>
+{{ form.understanding_q1 }}
+
+<p>2. Bitte wählen Sie die <u>richtige</u> Antwort:</p>
+{{ form.understanding_q2 }}
+
+<p>3. Bitte wählen Sie die <u>richtige</u> Antwort:</p>
+{{ form.understanding_q3 }}
+
+<p>4. Bitte wählen Sie die <u>richtige</u> Antwort:</p>
+{{ form.understanding_q4 }}
+
+<p>5. Bitte wählen Sie die <u>richtige</u> Antwort:</p>
+{{ form.understanding_q5 }}
+
+<p>6. Bitte wählen Sie die <u>richtige</u> Antwort:</p>
+{{ form.understanding_q6 }}
+
+<p>7. Bitte wählen Sie die <u>richtige</u> Antwort:</p>
+{{ form.understanding_q7 }}
+
+<p>8. Bitte wählen Sie die <u>richtige</u> Antwort:</p>
+{{ form.understanding_q8 }}
+
+<button class="btn btn-primary">Weiter
+
+
+<style>
+/* Bestehende Styles */
+textarea {
+    width: 100%;
+    height: 200px;
+    font-size: 16px;
+}
+
+p {
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.btn-primary {
+    margin-top: 20px;
+}
+</style>
+
+{% endblock %}

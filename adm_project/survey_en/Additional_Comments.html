@@ -2,33 +2,38 @@
 {% load otree %}
 
 {% block title %}
-Additional Comments
-ben{% endblock %}
+Additional Information
+{% endblock %}
 
 {% block content %}
 
-    <!-- Additional comments -->
     {{ formfield 'additional_comments_text' }}
 
 <style>
 textarea {
     width: 100%;       /* full width of the container */
     height: 200px;     /* make it taller */
-    font-size: 16px;
+    font-size: 16px;   /* optional: bigger text */
 }
 </style>
 
     {{ formfield 'ai_tools_used' }}
 
-    <!-- Follow-up (hidden initially) -->
     <div id="ai_reflection_box" style="display: none; margin-left: 20px;">
         {{ formfield 'ai_reflects_own_thoughts' }}
     </div>
 
-    <!-- Other questions -->
+    <div id="ai_reflection_box_2" style="display: none; margin-left: 20px;">
+        {{ formfield 'ai_reflects_own_thoughts_2' }}
+    </div>
+
+    <div id="ai_reflection_box_3" style="display: none; margin-left: 20px;">
+        {{ formfield 'ai_reflects_own_thoughts_3' }}
+    </div>
+
     {{ formfield 'serious_answers' }}
 
-    <button class="btn btn-primary">Next</button>
+    <button class="btn btn-primary">Continue</button>
 
 {% endblock %}
 
@@ -36,8 +41,27 @@ textarea {
 <script>
     function toggleAIReflection() {
         const box = document.getElementById('ai_reflection_box');
-        const usedAIInput = document.querySelector('input[name="ai_tools_used"][value="True"]');
+        const usedAIInput = document.querySelector('input[name="ai_tools_used"][value="1"]');
+        if (usedAIInput && usedAIInput.checked) {
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+    }
 
+    function toggleAIReflection_2() {
+        const box = document.getElementById('ai_reflection_box_2');
+        const usedAIInput = document.querySelector('input[name="ai_tools_used"][value="1"]');
+        if (usedAIInput && usedAIInput.checked) {
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+    }
+
+    function toggleAIReflection_3() {
+        const box = document.getElementById('ai_reflection_box_3');
+        const usedAIInput = document.querySelector('input[name="ai_tools_used"][value="1"]');
         if (usedAIInput && usedAIInput.checked) {
             box.style.display = 'block';
         } else {
@@ -47,9 +71,14 @@ textarea {
 
     document.querySelectorAll('input[name="ai_tools_used"]').forEach(el => {
         el.addEventListener('change', toggleAIReflection);
+        el.addEventListener('change', toggleAIReflection_2);
+        el.addEventListener('change', toggleAIReflection_3);
     });
 
     toggleAIReflection();
+    toggleAIReflection_2();
+    toggleAIReflection_3();
+
 </script>
 
 <style>
@@ -58,7 +87,7 @@ body {
     background-color: white;
 }
 
-/* Mobile-only test */
+/* Mobile-only adjustments */
 @media (max-width: 768px) {
     body {
         font-size: 20px !important;

@@ -8,7 +8,7 @@ Demographic Information
 {% block content %}
 
 <p>
-The following questions are voluntary and help us better contextualize the responses. Your answers remain anonymous.
+The following questions help us better interpret your responses. Your answers will remain anonymous. You can close the browser window at any time if you decide to leave the study.
 </p>
 
 {{ formfield 'age_group' }}
@@ -17,7 +17,6 @@ The following questions are voluntary and help us better contextualize the respo
 
 {{ formfield 'current_student' }}
 
-    <!-- Follow-up (hidden initially) -->
     <div id="if_student_box" style="display: none; margin-left: 20px;">
         {{ formfield 'if_student' }}
     </div>
@@ -28,13 +27,16 @@ The following questions are voluntary and help us better contextualize the respo
 
 {{ formfield 'employment' }}
 
-{{ formfield 'trust_in_adm' }}
+<div class="likert-mobile">
+    {{ formfield 'trust_in_adm' }}
+</div>
 
-{{ formfield 'familiarity_with_adm' }}
+<div class="likert-mobile">
+    {{ formfield 'familiarity_with_adm' }}
+</div>
 
 {{ formfield 'usage_ADM' }}
 
-    <!-- Follow-up (hidden initially) -->
     <div id="if_usage_ADM_box" style="display: none; margin-left: 20px;">
         {{ formfield 'if_usage_ADM' }}
     </div>
@@ -44,7 +46,7 @@ The following questions are voluntary and help us better contextualize the respo
 {{ formfield 'future_ADM' }}
 
 <button class="btn btn-primary">
-Next
+Continue
 </button>
 
 {% endblock %}
@@ -53,8 +55,7 @@ Next
 <script>
     function toggleStudentBox() {
         const studentBox = document.getElementById('if_student_box');
-        const studentInput = document.querySelector('input[name="current_student"][value="True"]');
-
+        const studentInput = document.querySelector('input[name="current_student"][value="1"]');
         if (studentInput && studentInput.checked) {
             studentBox.style.display = 'block';
         } else {
@@ -64,8 +65,7 @@ Next
 
     function toggleUsageBox() {
         const usageBox = document.getElementById('if_usage_ADM_box');
-        const usageInput = document.querySelector('input[name="usage_ADM"][value="True"]');
-
+        const usageInput = document.querySelector('input[name="usage_ADM"][value="1"]');
         if (usageInput && usageInput.checked) {
             usageBox.style.display = 'block';
         } else {
@@ -76,7 +76,6 @@ Next
     document.querySelectorAll('input[name="current_student"]').forEach(el => {
         el.addEventListener('change', toggleStudentBox);
     });
-
     document.querySelectorAll('input[name="usage_ADM"]').forEach(el => {
         el.addEventListener('change', toggleUsageBox);
     });
@@ -100,7 +99,6 @@ Next
         background-color: #007bff;
     }
 
-
     .likert-mobile .form-check-inline {
         display: flex !important;
         flex-direction: row;
@@ -109,19 +107,16 @@ Next
         margin-right: 0 !important;
     }
 
-
     .likert-mobile .form-check-inline:after {
         content: "";
         display: block;
         clear: both;
     }
 
-
     .likert-mobile input[type="radio"] {
         transform: scale(1.0);
         margin-right: 15px;
     }
-
 
     .likert-mobile .form-check-label {
         font-size: 20px;
@@ -131,5 +126,6 @@ Next
 </style>
 
 {% endblock %}
+
 
 

@@ -1,64 +1,138 @@
 {% extends "global/Page.html" %}
 {% load otree %}
 
-{% block title %}
-Einwilligung zur Teilnahme
-{% endblock %}
+{{ block title }}
+    <h1>Informationen zur Studie</h1>
+{{ endblock }}
 
-{% block content %}
+{{ block content }}
 
-<p>
-Bitte lesen Sie sich die folgenden Informationen sorgfältig durch.
-</p>
+<div class="box">
 
 <p>
-Die Teilnahme an dieser Umfrage ist <strong>freiwillig.</strong> Sie können die Beantwortung einzelner Fragen jederzeit überspringen oder die Umfrage ohne Angabe von Gründen abbrechen, ohne dass Ihnen daraus Nachteile entstehen. Falls Sie die Umfrage ohne Angabe von Gründen abbrechen möchten, dann schließen Sie hierzu bitte einfach das Browserfenster. Wir möchten Sie darauf hinweisen, dass bei vorzeitigem Abbruch der Umfrage, kein Abschluss der Umfrage möglich ist und daher kein Anspruch auf eine Vergütung besteht.
+    <strong style="color: red; font-size: 1.3em;">
+        Bitte lesen Sie die folgenden Informationen sorgfältig durch und nehmen Sie sich ausreichend Zeit dafür.
+    </strong>
 </p>
 
-<p>
-Die Umfrage erfolgt <strong>anonym.</strong> Es werden keine personenbezogenen Daten erhoben, die einen Rückschluss auf Ihre Identität zulassen (z. B. Name, E-Mail-Adresse oder IP-Adresse). Da die Erhebung und Speicherung Ihrer Daten anonym erfolgt und demzufolge keinen Rückschluss auf die individuelle Person möglich macht, ist die Identifikation und demzufolge Löschung nicht möglich. Auch bei einem vorzeitigen Abbruch ist die Löschung der erhobenen Daten nicht möglich. Die Daten werden sicher gespeichert und nur den für das Forschungsprojekt verantwortlichen Personen zugänglich gemacht. Eine Weitergabe der Rohdaten an Dritte erfolgt nicht. Die Speicherung der Daten erfolgt gemäß den geltenden datenschutzrechtlichen Bestimmungen und beträgt mindestens 10 Jahre.
-</p>
+    <p class="p-compact">
+        In der folgenden Umfrage geht es um <strong>Erklärungen für die Entscheidungen von ADM-Systemen</strong>.
+    </p>
 
-<p>
-Die erhobenen Daten werden ausschließlich zu <strong>wissenschaftlichen Zwecken</strong> verwendet. Die Ergebnisse können in aggregierter oder anonymisierter Form im Rahmen wissenschaftlicher Arbeiten, Publikationen oder Präsentationen veröffentlicht werden. Einzelne Antworten sind dabei nicht auf einzelne Personen zurückführbar.
-</p>
+    <p>
+        <strong>ADM-Systeme</strong> oder <strong>automatische Entscheidungssysteme</strong>
+        (engl. Automatic Decision-Making Systems) sind Computerprogramme,
+        die mithilfe von Statistik aus Eingabedaten eine Entscheidung generieren.
+    </p>
 
-<p>
-Die Durchführung dieser Umfrage folgt den <strong>Empfehlungen der Deutschen Forschungsgemeinschaft (DFG)</strong> zur Sicherstellung von Qualität und Transparenz in der Forschung.
-</p>
+<style>
+textarea {
+    width: 100%;
+    height: 200px;
+    font-size: 16px;
+}
 
-<p>
-<strong>Verantwortlich</strong> für die Durchführung dieser Studie ist:
-</p>
+.p-compact {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+.p-ul {
+    margin-top: 20px;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
 
-<p style="margin-bottom: 0;">
-<strong>Alexandra Francesca Boas </strong>
-</p>
+ul {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-left: 20px;
+}
 
-<p style="margin-bottom: 0;">
-alexandra.boas@zu.de
-</p>
+li {
+    margin-bottom: 3px;
+}
+</style>
 
-<p style="margin-bottom: 0;">
-Zeppelin Universität
-</p>
+    <p class="p-ul"><strong>Anwendungsmöglichkeiten von ADM-Systemen:</strong></p>
 
-<p style="margin-bottom: 0;">
-Lehrstuhl für Sozial- & Wirtschaftspsychologie
-</p>
+    <ul>
+        <li>Generierung einer Kreditentscheidung aus einem Kreditantrag</li>
+        <li>Automatisierte Notenvergabe bei Klassenarbeiten</li>
+        <li>Entscheidungen zur Kostenübernahme im Gesundheitsbereich</li>
+    </ul>
 
-<p style="margin-bottom: 0;">
-Am Seemooser Horn 20
-</p>
+<p class="p-ul"><strong>Beispiele für ADM-Systeme:</strong></p>
 
-<p>
-88045 Friedrichshafen
-</p>
+<ul>
+    <li>
+        Ein <strong>ADM-System</strong> kann zum Beispiel benutzt werden, um aus einem <strong>Kreditantrag</strong> eine <strong>Kreditentscheidung</strong> zu generieren.
+        Das ADM-System nimmt hierbei die <strong>Daten des Antrags</strong>, wie z.B. monatliches Gehalt und die Höhe des Kredits, als Eingabe
+        und berechnet daraus, ob ein Kredit genehmigt werden sollte oder nicht.
+    </li>
 
-{% formfield player.Welcome_and_Consent label="Ich bin <strong>mindestens 18 Jahre alt</strong> und erkläre mich mit der Teilnahme an der Studie <strong>einverstanden.</strong>" %}
+    <li>
+        Ähnlich könnte eine <strong>Notenvergabe</strong> bei einer Klassenarbeit funktionieren.
+        Hierbei ist der <strong>Text der Arbeit</strong> die Eingabe,
+        und aus Textbausteinen wie z.B. verwendeten Fachbegriffen
+        und der Struktur des Textes wird dann eine Note berechnet.
+    </li>
+</ul>
+
+<p class="p-ul"><strong>Training von ADM-Systemen:</strong></p>
+
+    <p>
+        Um solche <strong>Entscheidungen</strong> berechnen zu können, werden ADM-Systeme mit <strong>Daten</strong>
+        (Kreditanträge und Kreditentscheidungen, Klausuren und Noten,
+        Anträge bei Krankenhäusern und Entscheidungen zur Kostenübernahme, …)
+        aus der Vergangenheit trainiert.
+    </p>
+
+    <p>
+        <strong>Trainieren</strong> bedeutet hier, dass ADM-Systeme sehr viele Daten sehen
+        und ihre Berechnungen anpassen, um für diese Daten die Entscheidungen zu treffen,
+        die bereits in der Vergangenheit getroffen wurden. Zum <strong>Beispiel</strong> sollten Sie dann eine positive Kreditentscheidung erhalten,
+        wenn jemand mit einem ähnlichen persönlichen Profil und einem ähnlichen Wunschkredit
+        in der Vergangenheit ebenfalls einen Kredit erhalten
+        und diesen erfolgreich zurückgezahlt hat.
+    </p>
+
+    <p>
+        Sind solche ADM-Systeme erst einmal trainiert,
+        können sie Entscheidungen <strong>zuverlässig</strong> treffen.
+        Allerdings ist dies <strong>nicht immer der Fall</strong>.
+    </p>
+
+    <p>
+        Zusätzlich ist es <strong>nicht immer ersichtlich</strong>,
+        wie diese Systeme ihre Entscheidungen treffen.
+        Die in ADM-Systemen verwendeten mathematischen Modelle sind oft so komplex,
+        dass es <strong>nicht möglich</strong> ist,
+        ihre Entscheidungen <strong>vollständig nachzuvollziehen</strong>.
+    </p>
+
+    <p>
+        <strong>In Zukunft</strong> sollen Verbraucher:innen daher bei der Anwendung von ADM-Systemen
+        Informationen erhalten, die diese Entscheidungen nachvollziehbar machen.
+        Wie diese Informationen genau aussehen sollen
+        und welchen Umfang sie haben,
+        ist bislang jedoch noch ungeklärt.
+    </p>
+
+<p class="p-ul"><strong>Ihre Aufgabe in dieser Studie:</strong></p>
+
+    <p>
+        Im Folgenden werden Sie sich daher in <strong>verschiedene Szenarien</strong> hineinversetzen,
+        in denen ein ADM-System eine Entscheidung trifft.
+        <strong>Ihre Aufgabe</strong> ist es, für jedes dieser Szenarien anzugeben,
+        welche Informationen Sie benötigen,
+        um die automatische Entscheidung akzeptieren oder anfechten zu können.
+    </p>
+
+</div>
 
 <button class="btn btn-primary">
-Ich stimme zu und möchte fortfahren
+Weiter
 </button>
 
 <style>

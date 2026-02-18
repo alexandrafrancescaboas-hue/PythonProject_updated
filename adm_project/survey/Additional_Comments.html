@@ -25,6 +25,13 @@ textarea {
         {{ formfield 'ai_reflects_own_thoughts' }}
     </div>
 
+    <div id="ai_reflection_box_2" style="display: none; margin-left: 20px;">
+        {{ formfield 'ai_reflects_own_thoughts_2' }}
+    </div>
+
+    <div id="ai_reflection_box_3" style="display: none; margin-left: 20px;">
+        {{ formfield 'ai_reflects_own_thoughts_3' }}
+    </div>
 
     {{ formfield 'serious_answers' }}
 
@@ -45,14 +52,49 @@ textarea {
             box.style.display = 'none';
         }
     }
+        function toggleAIReflection_2() {
+        const box = document.getElementById('ai_reflection_box_2');
+
+        const usedAIInput = document.querySelector('input[name="ai_tools_used"][value="1"]');
+
+        if (usedAIInput && usedAIInput.checked) {
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+    }
+
+        function toggleAIReflection_3() {
+        const box = document.getElementById('ai_reflection_box_3');
+
+        const usedAIInput = document.querySelector('input[name="ai_tools_used"][value="1"]');
+
+        if (usedAIInput && usedAIInput.checked) {
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+    }
 
 
     document.querySelectorAll('input[name="ai_tools_used"]').forEach(el => {
         el.addEventListener('change', toggleAIReflection);
     });
 
+        document.querySelectorAll('input[name="ai_tools_used"]').forEach(el => {
+        el.addEventListener('change', toggleAIReflection_2);
+    });
+
+        document.querySelectorAll('input[name="ai_tools_used"]').forEach(el => {
+        el.addEventListener('change', toggleAIReflection_3);
+    });
+
 
     toggleAIReflection();
+    toggleAIReflection_2();
+    toggleAIReflection_3();
+
+
 </script>
 
 <style>

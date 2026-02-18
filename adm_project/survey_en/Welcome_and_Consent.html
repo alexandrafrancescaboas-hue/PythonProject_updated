@@ -1,64 +1,134 @@
 {% extends "global/Page.html" %}
 {% load otree %}
 
-{% block title %}
-Consent to Participate
-{% endblock %}
+{{ block title }}
+    <h1>Study Information</h1>
+{{ endblock }}
 
-{% block content %}
+{{ block content }}
+
+<div class="box">
 
 <p>
-Please read the following information carefully.
+    <strong style="color: red; font-size: 1.3em;">
+        Please read the following information carefully and take your time.
+    </strong>
 </p>
 
-<p>
-Participation in this survey is <strong>voluntary</strong>. You may skip individual questions at any time or withdraw from the survey without providing any reason and without suffering any disadvantages. If you wish to withdraw from the survey, please simply close the browser window. Please note that if you withdraw before completing the survey, it will not be considered completed and you will therefore not be entitled to compensation.
-</p>
-
-<p>
-The survey is conducted <strong>anonymously</strong>. No personal data that would allow conclusions to be drawn about your identity (e.g., name, email address, or IP address) will be collected. Since data collection and storage are anonymous and do not allow identification of individual participants, it is not possible to identify or delete individual data records. Even in the event of early withdrawal, deletion of the collected data is not possible. The data will be stored securely and will only be accessible to persons responsible for the research project. The raw data will not be shared with third parties. Data storage complies with applicable data protection regulations and will be retained for at least [… ] years.
-</p>
-
-<p>
-The collected data will be used exclusively for <strong>scientific purposes</strong>. The results may be published in aggregated or anonymized form as part of scientific papers, publications, or presentations (e.g., via […]). Individual responses cannot be traced back to individual participants.
+<p class="p-compact">
+    This survey focuses on <strong>explanations for decisions made by ADM systems</strong>.
 </p>
 
 <p>
-This study is conducted in accordance with the <strong>recommendations of the German Research Foundation (DFG)</strong> to ensure quality and transparency in research.
+    <strong>ADM systems</strong> or <strong>automated decision-making systems</strong>
+    (English: Automatic Decision-Making Systems) are computer programs
+    that use statistical methods on input data to generate a decision.
+</p>
+
+<style>
+textarea {
+    width: 100%;
+    height: 200px;
+    font-size: 16px;
+}
+
+.p-compact {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+.p-ul {
+    margin-top: 20px;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+ul {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 3px;
+}
+</style>
+
+<p class="p-ul"><strong>Applications of ADM systems:</strong></p>
+
+<ul>
+    <li>Generating a credit decision from a loan application</li>
+    <li>Automated grading of class assignments</li>
+    <li>Decisions on healthcare cost coverage</li>
+</ul>
+
+<p class="p-ul"><strong>Examples of ADM systems:</strong></p>
+
+<ul>
+    <li>
+        An <strong>ADM system</strong> can, for example, be used to generate a <strong>credit decision</strong> from a <strong>loan application</strong>.
+        The ADM system takes the <strong>application data</strong>, such as monthly income and requested loan amount, as input
+        and calculates whether the loan should be approved.
+    </li>
+
+    <li>
+        Similarly, automated <strong>grading</strong> of a class assignment could work.
+        Here, the <strong>text of the assignment</strong> serves as input,
+        and from elements like subject-specific terms and text structure,
+        the system generates a grade.
+    </li>
+</ul>
+
+<p class="p-ul"><strong>Training of ADM systems:</strong></p>
+
+<p>
+    To calculate such <strong>decisions</strong>, ADM systems are trained with <strong>data</strong>
+    (loan applications and credit decisions, exams and grades,
+    hospital requests and coverage decisions, etc.) from the past.
 </p>
 
 <p>
-<strong>Responsible</strong> for conducting this study is:
-</p>
-
-<p style="margin-bottom: 0;">
-<strong>Alexandra Francesca Boas</strong>
-</p>
-
-<p style="margin-bottom: 0;">
-alexandra.boas@zu.de
-</p>
-
-<p style="margin-bottom: 0;">
-Zeppelin University
-</p>
-
-<p style="margin-bottom: 0;">
-Chair of Social & Economic Psychology
-</p>
-
-<p style="margin-bottom: 0;">
-Am Seemooser Horn 20
+    <strong>Training</strong> here means that ADM systems see a large amount of data
+    and adjust their calculations to make the decisions that were already made in the past.
+    <strong>For example</strong>, a positive credit decision should be given
+    if someone with a similar personal profile and requested loan
+    previously received a loan and successfully repaid it.
 </p>
 
 <p>
-88045 Friedrichshafen, Germany
+    Once trained, these ADM systems can make decisions <strong>reliably</strong>.
+    However, this is <strong>not always the case</strong>.
 </p>
 
-{% formfield player.Welcome_and_Consent label="I am <strong>at least 18 years old</strong> and I <strong>agree</strong> to participate in this study." %}
+<p>
+    Furthermore, it is <strong>not always clear</strong>
+    how these systems reach their decisions.
+    The mathematical models used in ADM systems are often so complex
+    that it is <strong>not possible</strong> to fully <strong>understand their decisions</strong>.
+</p>
+
+<p>
+    <strong>In the future</strong>, consumers are expected to receive information
+    that makes ADM system decisions understandable.
+    Exactly what this information should look like
+    and how extensive it should be
+    is still unclear.
+</p>
+
+<p class="p-ul"><strong>Your task in this study:</strong></p>
+
+<p>
+    You will be asked to imagine yourself in <strong>different scenarios</strong>
+    in which an ADM system makes a decision.
+    Your <strong>task</strong> is to indicate for each scenario
+    what information you would need
+    in order to accept or challenge the automated decision.
+</p>
+
+</div>
 
 <button class="btn btn-primary">
-I agree and would like to continue
+    Continue
 </button>
 
 <style>
@@ -67,7 +137,7 @@ body {
     background-color: white;
 }
 
-/* Mobile-only test */
+/* Mobile-only adjustments */
 @media (max-width: 768px) {
     body {
         font-size: 20px !important;
